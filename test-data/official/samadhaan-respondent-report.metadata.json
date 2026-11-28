@@ -1,0 +1,36 @@
+{
+  "dataset_id": "msme-samadhaan-respondent-report",
+  "dataset_type": "aggregate_public_statistics",
+  "source_title": "Respondent Report",
+  "source_url": "https://samadhaan.msme.gov.in/MyMsme/MSEFC/MSEFC_ReportWelcome.aspx?OuterRpt=2",
+  "publisher": "Ministry of Micro, Small and Medium Enterprises, Government of India",
+  "retrieved_on": "2026-11-29",
+  "source_as_of_date": null,
+  "source_as_of_note": "The rendered report table does not show a report date. Retrieval date is recorded separately and must not be presented as the reporting period.",
+  "row_count": 13,
+  "grand_total_row_included": false,
+  "currency": "INR",
+  "amount_unit": "crore",
+  "fields": {
+    "respondent_category": "Respondent category label as shown on the report.",
+    "applications_filed": "Applications filed by micro and small enterprises.",
+    "applications_visible_to_council_after_15_days": "Applications visible to the Council after 15 days, as labeled by the report.",
+    "applications_disposed_by_msefc": "Applications disposed by the Micro and Small Enterprises Facilitation Council.",
+    "amount_payable_inr_crore": "Amount payable as per applications filed, INR crore.",
+    "disposed_amount_inr_crore": "Disposed amount, INR crore."
+  },
+  "expected_category_totals": {
+    "applications_filed": 194562,
+    "applications_visible_to_council_after_15_days": 46030,
+    "applications_disposed_by_msefc": 37088,
+    "amount_payable_inr_crore": 44042.31,
+    "disposed_amount_inr_crore": 6331.08
+  },
+  "limitations": [
+    "Aggregate counts and amounts are not invoice-level source documents.",
+    "This report does not provide an invoice, purchase order, delivery receipt, buyer acceptance record, payment transaction, or correspondence for any individual receivable.",
+    "Do not use these figures to evaluate invoice status or the correctness of DueDesk case recommendations.",
+    "No explicit reuse licence was found on the source page; retain attribution and confirm terms before redistribution."
+  ]
+}
+

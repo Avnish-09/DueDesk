@@ -4,6 +4,10 @@
 
 This is a hackathon demo, not a collections, legal, accounting or filing service. All case records are synthetic. No email, filing, payment or other external action is performed.
 
+## Live demo
+
+[duedesk-tau.vercel.app](https://duedesk-tau.vercel.app/) — Vercel SSO protected.
+
 ## Run locally
 
 Requires Node.js 20 or newer. No packages need to be installed.
@@ -61,7 +65,7 @@ This demo uses structured synthetic records, not OCR, uploaded original document
 
 ## Submission checklist
 
-- [ ] Publish this folder as a public GitHub repository.
+- [x] Publish this folder as a public GitHub repository.
 - [ ] Record and link a short demo video showing the end-to-end flow.
 - [ ] Keep `.env` and all API keys out of GitHub and the recording.
 - [ ] Add an optional live link or pitch deck only if ready.

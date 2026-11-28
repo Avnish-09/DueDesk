@@ -1,0 +1,47 @@
+{
+  "dataset_id": "msme-champions-public-case-summaries-redacted",
+  "dataset_type": "redacted_public_case_narratives",
+  "source_title": "Compendium of Success Stories, CHAMPIONS Desk",
+  "source_url": "https://www.champions.gov.in/Docs/Success_Stories.pdf",
+  "publisher": "Ministry of Micro, Small and Medium Enterprises, Government of India",
+  "retrieved_on": "2026-11-29",
+  "publication_date": null,
+  "records": [
+    {
+      "record_id": "champions-partial-payment-001",
+      "case_type": "reported delayed-payment case",
+      "supplier_description": "Micro enterprise contractor; personal and enterprise identifiers removed.",
+      "buyer_description": "Public-sector buyer; organization name removed from this fixture.",
+      "location": "Bokaro, Jharkhand",
+      "reported_claim_amount_inr": 62775083,
+      "reported_partial_payment_inr": 24900340,
+      "reported_outcome": "The published story says the claimant confirmed partial payment against the total due amount.",
+      "invoice_number": null,
+      "invoice_date": null,
+      "due_date": null,
+      "purchase_order_number": null,
+      "delivery_or_acceptance_record": null,
+      "payment_transaction_record": null,
+      "buyer_correspondence": null,
+      "expected_data_quality_flags": [
+        "case_summary_only",
+        "invoice_level_records_not_published",
+        "due_date_missing",
+        "purchase_order_missing",
+        "delivery_and_acceptance_missing",
+        "payment_transaction_proof_missing"
+      ],
+      "usable_as_full_receivables_case": false,
+      "test_intent": "Check that a public narrative with a claim amount and reported partial payment is not promoted to a verified invoice, overdue status, or evidence-matched case without source documents.",
+      "redaction_note": "Names, phone numbers, email addresses, Udyam identifiers, and grievance identifiers from the public source are intentionally excluded.",
+      "source_date_note": "The source PDF's publication date was not established during collection."
+    }
+  ],
+  "limitations": [
+    "Amounts are reproduced from the published narrative, not independently verified transaction documents.",
+    "The remaining amount is intentionally not calculated or stored because the source is not a transaction ledger.",
+    "The source does not expose the invoice, purchase order, goods receipt, acceptance proof, or payment transaction needed to validate DueDesk's invoice-level rules.",
+    "No explicit reuse licence was found; retain attribution and confirm terms before redistribution."
+  ]
+}
+

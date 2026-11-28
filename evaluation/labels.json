@@ -1,0 +1,18 @@
+{
+  "dataset": "DueDesk synthetic fixed evaluation set v1",
+  "synthetic": true,
+  "n": 5,
+  "statusLabels": "evaluation labels are hand-authored synthetic expected outcomes, not independent human annotation",
+  "requiredDocuments": ["invoice", "purchaseOrder", "deliveryProof", "acceptanceProof"],
+  "packetPreparationTimeProxyMinutes": [3.1, 2.7, 3.4, 2.9, 2.8],
+  "timeMeasurementNote": "Illustrative synthetic assumptions only. Not a measured preparation time or human baseline.",
+  "humanBaseline": "not collected",
+  "cases": [
+    {"id":"DD-24018","expectedStatus":"overdue_ready","expectedNextStep":"send_follow_up","requiredDocumentsComplete":true},
+    {"id":"DD-24019","expectedStatus":"evidence_incomplete","expectedNextStep":"request_acceptance_proof","requiredDocumentsComplete":false},
+    {"id":"DD-24020","expectedStatus":"disputed","expectedNextStep":"prepare_dispute_packet","requiredDocumentsComplete":true},
+    {"id":"DD-24021","expectedStatus":"paid","expectedNextStep":"close_case","requiredDocumentsComplete":true},
+    {"id":"DD-24022","expectedStatus":"not_yet_due","expectedNextStep":"wait_until_due","requiredDocumentsComplete":true}
+  ]
+}
+
