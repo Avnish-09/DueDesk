@@ -1,0 +1,70 @@
+# DueDesk
+
+**AI receivables office for small Indian suppliers.** DueDesk reviews a synthetic B2B invoice case against its purchase order, delivery and acceptance records, identifies gaps and disputes, recommends a next action, and prepares a reviewable follow-up draft or dispute packet.
+
+This is a hackathon demo, not a collections, legal, accounting or filing service. All case records are synthetic. No email, filing, payment or other external action is performed.
+
+## Run locally
+
+Requires Node.js 20 or newer. No packages need to be installed.
+
+```sh
+cd DueDesk
+cp .env.example .env
+# optionally add an NVIDIA API key to .env for Nemotron agent reviews and drafting
+npm run dev
+```
+
+Open [http://localhost:4173](http://localhost:4173). The server binds to `127.0.0.1`. Without a key or if the NVIDIA endpoint is unavailable, the app uses its deterministic drafting template. Keep `.env` private; it is ignored by Git. Never put credentials in screenshots, videos or repository files.
+
+On PowerShell, copy the template with `Copy-Item .env.example .env`. Set `NVIDIA_API_KEY` in that local file if you want to try Nemotron. Agent reviews default to `nvidia/nemotron-3.5-bolt-e4b`; override it with `NVIDIA_MODEL` if needed.
+
+## The demo flow
+
+1. Open the overdue invoice case **DD-24018** and inspect the invoice, PO, GRN/acceptance and buyer email cross-checks.
+2. Run **Agent review** to watch the read-only agent call tools to inspect case records and the deterministic rule check. Without an NVIDIA key, the same steps run locally and the UI labels the deterministic fallback.
+3. Review the due-date and balance recommendation, then prepare a follow-up draft. Copying is an explicit user action; nothing sends automatically.
+4. Select **DD-24020** to see the ₹20,000 setup-charge exception and assemble the evidence packet for review.
+5. Select **DD-24019** to see why a carrier challan is not treated as buyer acceptance proof.
+6. Open **Evaluation** to review and download the synthetic fixed-set metrics.
+
+Case statuses use a fixed synthetic evaluation date of 1 Oct 2025 so results are reproducible; it is shown in the interface. The displayed timeline combines dated case events with a clearly identified demo preparation event. It is not a persistent audit log.
+
+## Decision and AI boundary
+
+Rules in `public/case-analysis.js` own date comparisons, balances, PO matching, required-document checks, dispute detection, case statuses and recommendations. The read-only review endpoint (`/api/agent-review`) accepts a case ID and loads the bundled fixture on the server; it never trusts client-provided case facts. Nemotron can call two bounded tools: read the selected records and request the deterministic rule check. It cannot write case data, change the authoritative status or balance, decide legal eligibility, submit a packet or perform an external action. The UI shows the agent explanation separately from DueDesk's authoritative rule result. If there is no `NVIDIA_API_KEY` or Nemotron fails, both tool steps run locally and a deterministic summary is returned with an explicit fallback label. The existing optional draft route can use Nemotron for wording only.
+
+The API key stays server-side in `.env`; never prefix it with a browser-exposed variable or commit it. Set `NVIDIA_BASE_URL` only when using a compatible NVIDIA endpoint.
+
+## Evaluation
+
+`evaluation/labels.json` is the fixed, labeled synthetic set. Its labels are hand-authored expected outcomes, not an independent human annotation. The UI reports exact status matches against those labels, coverage of invoice/PO/delivery/acceptance records, and false overdue flags (a rule flag of overdue when the expected label is another status). The packet-preparation time values are explicitly illustrative synthetic assumptions, not stopwatch observations. No human baseline, supplier interview, willingness-to-pay study, customer validation, or ROI measurement has been completed. Do not report these sample metrics as real-world performance.
+
+## Official source test data
+
+`test-data/official/` contains an attributed snapshot of public MSME Samadhaan respondent aggregates and one redacted public case narrative. These can exercise aggregate-data ingestion and missing-evidence safeguards; they are not invoice-level records and must not be used to validate an individual case's payment status or recommendation. See the folder README for sources, units, and limitations.
+
+## First customer and business hypothesis
+
+The initial customer hypothesis is an owner or accounts-receivable operator at a small Indian manufacturing or distribution supplier that sells on B2B credit and has a small finance team. Interview suppliers before validating this segment. Test willingness to pay through problem interviews and a paid pilot; pricing and ROI remain hypotheses until measured.
+
+## Tools and models used
+
+- OpenAI Codex for project implementation.
+- NVIDIA Nemotron (`nvidia/nemotron-3.5-bolt-e4b`) is optional and uses OpenAI-compatible tool calling for read-only case review when `NVIDIA_API_KEY` is configured. Draft wording can also use the configured NVIDIA chat endpoint.
+- Plain HTML, CSS and browser JavaScript; Node.js built-in HTTP server. No third-party runtime dependencies.
+- Google Fonts (DM Sans, Manrope, DM Mono) are loaded remotely by the UI; system sans-serif fallbacks are provided.
+
+## Limitations
+
+This demo uses structured synthetic records, not OCR, uploaded original documents, a database, or persistent case storage. Refreshing resets UI state. Its fixed demo date will not represent a current aging calculation. It is not legal advice; the dispute packet is only a review aid. Do not use production debtor or invoice data in this prototype.
+
+## Submission checklist
+
+- [ ] Publish this folder as a public GitHub repository.
+- [ ] Record and link a short demo video showing the end-to-end flow.
+- [ ] Keep `.env` and all API keys out of GitHub and the recording.
+- [ ] Add an optional live link or pitch deck only if ready.
+
+Homingo FAQ checked 29 Nov 2026: public GitHub repository, README and short demo video are required; deployment and pitch deck are optional. Published submission window: **4–6 Dec 2026, 11:59 pm IST**. [Official FAQ](https://hackathon.homingo.co.in/faq).
+
