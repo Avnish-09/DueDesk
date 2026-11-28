@@ -71,4 +71,3 @@ This demo uses structured synthetic records, not OCR, uploaded original document
 - [ ] Add an optional live link or pitch deck only if ready.
 
 Homingo FAQ checked 29 Nov 2026: public GitHub repository, README and short demo video are required; deployment and pitch deck are optional. Published submission window: **4–6 Dec 2026, 11:59 pm IST**. [Official FAQ](https://hackathon.homingo.co.in/faq).
-

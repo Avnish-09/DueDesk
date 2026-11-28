@@ -44,4 +44,3 @@ const server = http.createServer(async (req, res) => {
   function send(status, body) { res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}); res.end(JSON.stringify(body)); }
 });
 const port = Number(process.env.PORT || 4173); server.listen(port, '127.0.0.1',()=>console.log(`DueDesk running at http://localhost:${port}`));
-

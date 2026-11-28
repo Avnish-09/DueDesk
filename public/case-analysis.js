@@ -26,4 +26,3 @@ export function analyze(c, asOf = new Date('2025-10-01T00:00:00')) {
   ];
   return { status, nextStep, reason, missing, matches, balance, poMatch, accepted, pastDue, dispute };
 }
-

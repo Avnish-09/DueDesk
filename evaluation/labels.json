@@ -15,4 +15,3 @@
     {"id":"DD-24022","expectedStatus":"not_yet_due","expectedNextStep":"wait_until_due","requiredDocumentsComplete":true}
   ]
 }
-

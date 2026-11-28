@@ -7,4 +7,3 @@ export default async function handler(request, response) {
   if (!result) return response.status(404).json({ error: 'Case not found' });
   return response.status(200).json(result);
 }
-

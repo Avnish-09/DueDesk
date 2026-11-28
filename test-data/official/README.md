@@ -25,4 +25,3 @@ The case narrative was redacted from the Ministry of MSME's [CHAMPIONS Compendiu
 The [MSME ODR scheme guidelines](https://odr.msme.gov.in/assets/pdf/MSE_Scheme_on_ODR_for_Delayed_Payment_Guidelines.pdf) describe application data and supporting-document categories, including work orders, agreements, invoices, payment details, and due amounts. They are useful for designing validation cases; they are not case records.
 
 No explicit reuse licence was found on the live report or the success-story PDF. Keep the source attribution, use only the limited fields stored here, and confirm reuse terms before publishing a redistributed dataset.
-

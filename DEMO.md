@@ -11,4 +11,3 @@ Target length: 2–3 minutes. Use only the synthetic cases bundled with the app.
 7. Open Evaluation and explain that labels and time proxies are synthetic, with no human baseline or customer validation.
 
 Before recording, confirm no key appears in terminal output or `.env`, and use a clean browser profile without personal information.
-
