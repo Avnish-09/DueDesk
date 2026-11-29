@@ -1,0 +1,51 @@
+{
+  "supplier": { "name": "Kaveri Precision Components", "city": "Coimbatore, Tamil Nadu", "gstin": "33AABCK4821F1Z8", "contact": "Meera Raman", "email": "accounts@kaveriprecision.example", "profile": "Manufactures precision-machined steel brackets for industrial buyers." },
+  "cases": [
+    {
+      "id": "DD-24018", "buyer": "Meridian Pumps & Systems Pvt. Ltd.", "invoice": { "number": "KP/24-25/118", "date": "2025-01-12", "dueDate": "2025-02-11", "amount": 248000, "po": "PO-MPS-441", "currency": "INR", "terms": "Net 30" },
+      "purchaseOrder": { "number": "PO-MPS-441", "date": "2024-12-18", "amount": 248000, "currency": "INR", "lines": [{ "description": "Precision bracket, 120 units", "amount": 208000 }, { "description": "Freight", "amount": 40000 }] },
+      "delivery": { "number": "GRN-MPS-9921", "date": "2025-01-17", "accepted": true, "acceptedAmount": 248000, "note": "All 120 units received and accepted; signed by stores." },
+      "payments": { "received": 0, "disputedAmount": 0 }, "documents": { "invoice": true, "purchaseOrder": true, "deliveryProof": true, "acceptanceProof": true, "emailThread": true },
+      "emailExcerpt": "Stores confirmed full receipt on 17 Jan. Please share the invoice copy again; we are checking the payment run.",
+      "humanLabel": { "status": "overdue_ready", "nextStep": "send_follow_up", "requiredDocumentsComplete": true },
+      "events": [{ "date": "2025-01-12", "title": "Invoice issued", "detail": "Invoice KP/24-25/118 for ₹2,48,000." }, { "date": "2025-01-17", "title": "Delivery accepted", "detail": "GRN-MPS-9921 confirms 120 units accepted." }, { "date": "2025-02-11", "title": "Payment due", "detail": "Net 30 terms; due date from invoice record." }]
+    },
+    {
+      "id": "DD-24019", "buyer": "Aruna Process Equipment Ltd.", "invoice": { "number": "KPC/25/044", "date": "2025-03-02", "dueDate": "2025-04-01", "amount": 186000, "po": "PO-APE-783", "currency": "INR", "terms": "Net 30" },
+      "purchaseOrder": { "number": "PO-APE-783", "date": "2025-02-14", "amount": 186000, "currency": "INR", "lines": [{ "description": "Valve housings, 60 units", "amount": 186000 }] },
+      "delivery": { "number": "DC-5529", "date": "2025-03-07", "accepted": null, "acceptedAmount": null, "note": "Delivery challan signed by carrier; buyer acceptance not attached." },
+      "payments": { "received": 0, "disputedAmount": 0 }, "documents": { "invoice": true, "purchaseOrder": true, "deliveryProof": true, "acceptanceProof": false, "emailThread": true },
+      "emailExcerpt": "Our receiving team has not confirmed the shipment in the system yet.",
+      "humanLabel": { "status": "evidence_incomplete", "nextStep": "request_acceptance_proof", "requiredDocumentsComplete": false },
+      "events": [{ "date": "2025-03-02", "title": "Invoice issued", "detail": "Invoice KPC/25/044 for ₹1,86,000." }, { "date": "2025-03-07", "title": "Shipment delivered", "detail": "Carrier-signed challan; buyer acceptance missing." }]
+    },
+    {
+      "id": "DD-24020", "buyer": "Suryan Industrial Controls Ltd.", "invoice": { "number": "KP/25/061", "date": "2025-04-10", "dueDate": "2025-05-10", "amount": 320000, "po": "PO-SIC-210", "currency": "INR", "terms": "Net 30" },
+      "purchaseOrder": { "number": "PO-SIC-210", "date": "2025-03-25", "amount": 300000, "currency": "INR", "lines": [{ "description": "Control brackets, 200 units", "amount": 300000 }] },
+      "delivery": { "number": "GRN-SIC-1811", "date": "2025-04-16", "accepted": true, "acceptedAmount": 300000, "note": "200 units accepted. Buyer email disputes ₹20,000 setup charge." },
+      "payments": { "received": 0, "disputedAmount": 20000 }, "documents": { "invoice": true, "purchaseOrder": true, "deliveryProof": true, "acceptanceProof": true, "emailThread": true },
+      "emailExcerpt": "We accept the brackets, but the additional setup charge of ₹20,000 was not approved on our PO.",
+      "humanLabel": { "status": "disputed", "nextStep": "prepare_dispute_packet", "requiredDocumentsComplete": true },
+      "events": [{ "date": "2025-04-10", "title": "Invoice issued", "detail": "Invoice KP/25/061 for ₹3,20,000." }, { "date": "2025-04-16", "title": "Partial acceptance", "detail": "₹3,00,000 accepted; ₹20,000 setup charge disputed." }]
+    },
+    {
+      "id": "DD-24021", "buyer": "Nila Fabrication Works", "invoice": { "number": "KP/25/089", "date": "2025-08-01", "dueDate": "2025-08-31", "amount": 92500, "po": "PO-NFW-031", "currency": "INR", "terms": "Net 30" },
+      "purchaseOrder": { "number": "PO-NFW-031", "date": "2025-07-25", "amount": 92500, "currency": "INR", "lines": [{ "description": "Mounting plates, 50 units", "amount": 92500 }] },
+      "delivery": { "number": "GRN-NFW-71", "date": "2025-08-04", "accepted": true, "acceptedAmount": 92500, "note": "All goods accepted; signed GRN attached." },
+      "payments": { "received": 92500, "disputedAmount": 0 }, "documents": { "invoice": true, "purchaseOrder": true, "deliveryProof": true, "acceptanceProof": true, "emailThread": false },
+      "emailExcerpt": "",
+      "humanLabel": { "status": "paid", "nextStep": "close_case", "requiredDocumentsComplete": true },
+      "events": [{ "date": "2025-08-01", "title": "Invoice issued", "detail": "Invoice KP/25/089 for ₹92,500." }, { "date": "2025-08-31", "title": "Payment due", "detail": "Net 30 due date." }, { "date": "2025-09-02", "title": "Payment received", "detail": "₹92,500 received; balance zero." }]
+    },
+    {
+      "id": "DD-24022", "buyer": "Pranav Tooling Solutions", "invoice": { "number": "KPC/25/105", "date": "2025-09-15", "dueDate": "2025-10-15", "amount": 157500, "po": "PO-PTS-662", "currency": "INR", "terms": "Net 30" },
+      "purchaseOrder": { "number": "PO-PTS-662", "date": "2025-09-03", "amount": 157500, "currency": "INR", "lines": [{ "description": "Machined couplings, 90 units", "amount": 157500 }] },
+      "delivery": { "number": "GRN-PTS-610", "date": "2025-09-22", "accepted": true, "acceptedAmount": 157500, "note": "90 units accepted and signed by buyer stores." },
+      "payments": { "received": 0, "disputedAmount": 0 }, "documents": { "invoice": true, "purchaseOrder": true, "deliveryProof": true, "acceptanceProof": true, "emailThread": true },
+      "emailExcerpt": "We have scheduled payment for next week's run; no issue with the invoice.",
+      "humanLabel": { "status": "not_yet_due", "nextStep": "wait_until_due", "requiredDocumentsComplete": true },
+      "events": [{ "date": "2025-09-15", "title": "Invoice issued", "detail": "Invoice KPC/25/105 for ₹1,57,500." }, { "date": "2025-09-22", "title": "Delivery accepted", "detail": "GRN-PTS-610 confirms 90 units accepted." }]
+    }
+  ]
+}
+
