@@ -133,10 +133,15 @@
               <input id="bulk-csv" type="file" accept=".csv,text/csv" hidden>
               <div id="bulk-result" class="bulk-result" aria-live="polite">Choose a CSV to inspect its columns, row count, and parsing issues.</div>
             </section>
+            <section class="official-ocr-panel" aria-labelledby="official-ocr-title">
+              <div class="official-ocr-heading"><div><h2 id="official-ocr-title">OCR a government document</h2><p>Download a source PDF, then extract its text locally for review or comparison.</p></div><label class="file-picker" for="official-document">Choose PDF or image</label><input id="official-document" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp" hidden></div>
+              <div class="ocr-actions"><button class="secondary" id="official-ocr-run" type="button" disabled>Run local OCR</button><span id="official-ocr-status" role="status">Files stay on this device. OCR code and English model load from a public CDN.</span><button class="secondary" id="download-ocr-text" type="button" disabled>Download extracted text</button></div>
+              <label class="review-field" for="official-ocr-text">Extracted text · verify against the source<textarea id="official-ocr-text" rows="8" readonly placeholder="OCR output will appear here."></textarea></label>
+            </section>
             <p class="data-boundary">Public aggregates show sector-level context only. Use original invoice, PO, delivery, payment, and buyer-response evidence for an individual case review.</p>
           </section>
 
-          <footer>DUEDESK <span aria-hidden="true">·</span> AI receivables office for small suppliers <span class="footer-right" id="footer-mode">Synthetic demo data <span aria-hidden="true">·</span> v0.2</span></footer>
+          <footer>DUEDESK <span aria-hidden="true">·</span> AI receivables office for small suppliers <span class="footer-right" id="footer-mode">Synthetic demo data <span aria-hidden="true">·</span> v0.3</span></footer>
         </section>
       </main>
     </div>

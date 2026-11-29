@@ -1,3 +1,5 @@
+import { ocrFiles } from './ocr.js';
+
 const $ = selector => document.querySelector(selector);
 const state = { datasets: [], currentId: '', cache: new Map() };
 const MAX_UPLOAD_BYTES = 500 * 1024 * 1024;
@@ -230,6 +232,30 @@ async function init() {
     catch (error) { $('#dataset-title').textContent = 'Official data unavailable'; $('#dataset-description').textContent = error.message; }
   });
   $('#bulk-csv').addEventListener('change', event => inspectCsv(event.target.files?.[0]));
+  const sourceFile = $('#official-document'), ocrButton = $('#official-ocr-run'), ocrOutput = $('#official-ocr-text'), ocrStatus = $('#official-ocr-status'), downloadButton = $('#download-ocr-text');
+  sourceFile.addEventListener('change', () => {
+    ocrButton.disabled = !sourceFile.files?.length;
+    downloadButton.disabled = true;
+    ocrOutput.value = '';
+    ocrStatus.textContent = sourceFile.files?.[0]?.name || 'Files stay on this device. OCR code and English model load from a public CDN.';
+  });
+  ocrButton.addEventListener('click', async () => {
+    if (!sourceFile.files?.length) return;
+    ocrButton.disabled = true; downloadButton.disabled = true; ocrOutput.value = '';
+    try {
+      const result = await ocrFiles(sourceFile.files, message => { ocrStatus.textContent = message; });
+      ocrOutput.value = result.text;
+      downloadButton.disabled = !result.text;
+      ocrStatus.textContent = `${result.pages} page(s) processed${result.truncated ? ' · 20-page limit reached' : ''}. Verify recognized text against the source.`;
+    } catch (error) { ocrStatus.textContent = error.message || 'OCR could not read this file.'; }
+    finally { ocrButton.disabled = !sourceFile.files?.length; }
+  });
+  downloadButton.addEventListener('click', () => {
+    if (!ocrOutput.value) return;
+    const blob = new Blob([ocrOutput.value], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob), link = document.createElement('a');
+    link.href = url; link.download = 'duedesk-official-source-ocr.txt'; link.click(); URL.revokeObjectURL(url);
+  });
   document.querySelectorAll('#official-nav, #official-nav-top').forEach(button => button?.addEventListener('click', () => {
     const demoView = $('#receivables-view'), officialView = $('#official-view');
     if (!demoView || !officialView) return;
@@ -238,7 +264,7 @@ async function init() {
     $('#data-mode-badge').innerHTML = '<i aria-hidden="true"></i> OFFICIAL PUBLIC DATA';
     $('#breadcrumb').innerHTML = 'Workspace <span aria-hidden="true">/</span> Official data';
     $('#today').textContent = 'SOURCE DATES IN TABLE';
-    $('#footer-mode').innerHTML = 'Official public datasets <span aria-hidden="true">·</span> v0.2';
+    $('#footer-mode').innerHTML = 'Official public datasets <span aria-hidden="true">·</span> v0.3';
   }));
 }
 
@@ -250,7 +276,7 @@ function enableReceivablesNav() {
     $('#data-mode-badge').innerHTML = '<i aria-hidden="true"></i> SYNTHETIC DEMO';
     $('#breadcrumb').innerHTML = 'Workspace <span aria-hidden="true">/</span> Receivables';
     $('#today').textContent = 'AS OF 1 OCT 2025';
-    $('#footer-mode').innerHTML = 'Synthetic demo data <span aria-hidden="true">·</span> v0.2';
+    $('#footer-mode').innerHTML = 'Synthetic demo data <span aria-hidden="true">·</span> v0.3';
   });
 }
 

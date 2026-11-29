@@ -1,8 +1,8 @@
 # DueDesk
 
-**AI receivables office for small Indian suppliers.** DueDesk reviews invoice, PO, delivery, payment, and acceptance evidence, identifies gaps and disputes, and prepares a follow-up draft or review packet. The bundled demo cases are synthetic; a separate local review flow lets a person attach original files and enter facts for rule checks.
+**AI receivables office for small Indian suppliers.** DueDesk reviews invoice, PO, delivery, payment, and acceptance evidence, identifies gaps and disputes, and prepares a follow-up draft or review packet. The bundled demo cases are synthetic; a separate local review flow lets a person attach original files, OCR them in the browser, verify extracted field suggestions, and run rule checks.
 
-This is a hackathon demo, not a collections, legal, accounting or filing service. Bundled cases are synthetic. Original files selected in the local review flow stay in the browser and are not OCR-processed, uploaded, or retained. No email, filing, payment or other external action is performed.
+This is a hackathon demo, not a collections, legal, accounting or filing service. Bundled cases are synthetic. Original files are OCR-processed on the user's device and are not uploaded or retained by DUEdesk. The browser downloads the OCR code, PDF renderer, and English language model from public CDNs. Extracted values are suggestions that require human verification. No email, filing, payment or other external action is performed.
 
 ## Live demo
 
@@ -33,13 +33,14 @@ On PowerShell, copy the template with `Copy-Item .env.example .env`. Set `NVIDIA
 6. Open **Evaluation** to review and download the synthetic fixed-set metrics.
 7. Open **Official data** to inspect three attributed government-source CSV snapshots with row and total checks.
 8. Choose a local CSV up to 500 MB to inspect its header, row count, row-width issues, and a small preview. The file is streamed in browser chunks and not sent to the server.
-9. Select **Review original documents** to attach case source files, enter facts read from them, inspect deterministic checks, and record a session-only reviewer decision.
+9. Select **Review original documents** to attach case source files, OCR PDFs or images locally, review suggested invoice fields, inspect deterministic checks, and record a session-only reviewer decision.
+10. In **Official data**, download one of the linked government source PDFs and use **OCR a government document** to extract its text in the browser for comparison or download.
 
-Synthetic case statuses use a fixed evaluation date of 1 Oct 2025 so results are reproducible. Human review decisions on bundled cases are stored in this browser's local storage, not a server audit log. Original-case decisions and file previews last only for the open browser session. Review outcomes do not alter the deterministic case result.
+Synthetic case statuses use a fixed evaluation date of 1 Oct 2025 so results are reproducible. Human review decisions on bundled cases are stored in this browser's local storage, not a server audit log. Original-case decisions, OCR text and file previews last only for the open browser session. Review outcomes do not alter the deterministic case result.
 
 ## Decision and AI boundary
 
-Rules in `public/case-analysis.js` own date comparisons, balances, PO matching, required-document checks, dispute detection, case statuses and recommendations. The read-only review endpoint (`/api/agent-review`) accepts a bundled case ID and loads the fixture on the server; it never trusts client-provided case facts. Nemotron can call two bounded tools: read the selected records and request the deterministic rule check. It cannot write case data, change the authoritative status or balance, decide legal eligibility, submit a packet or perform an external action. The UI shows the agent explanation separately from DueDesk's authoritative rule result. If there is no `NVIDIA_API_KEY` or Nemotron fails, both tool steps run locally and a deterministic summary is returned with an explicit fallback label. The original-document flow uses reviewer-entered facts and local rule checks; the agent does not process uploaded files. The optional draft route can use Nemotron for wording only.
+Rules in `public/case-analysis.js` own date comparisons, balances, PO matching, required-document checks, dispute detection, case statuses and recommendations. The read-only review endpoint (`/api/agent-review`) accepts a bundled case ID and loads the fixture on the server; it never trusts client-provided case facts. Nemotron can call two bounded tools: read the selected records and request the deterministic rule check. It cannot write case data, change the authoritative status or balance, decide legal eligibility, submit a packet or perform an external action. The UI shows the agent explanation separately from DueDesk's authoritative rule result. If there is no `NVIDIA_API_KEY` or Nemotron fails, both tool steps run locally and a deterministic summary is returned with an explicit fallback label. Original-document OCR runs locally in the browser; extracted text is shown for review and a small set of field candidates can be applied to empty form fields. A human must verify them; the agent does not process uploaded files. The optional draft route can use Nemotron for wording only.
 
 The API key stays server-side in `.env`; never prefix it with a browser-exposed variable or commit it. Set `NVIDIA_BASE_URL` only when using a compatible NVIDIA endpoint.
 
@@ -64,7 +65,7 @@ The initial customer hypothesis is an owner or accounts-receivable operator at a
 
 ## Limitations
 
-This demo does not OCR original files, store cases in a database, or keep uploaded files after the review modal closes. Original facts must be entered by a person. Large CSVs are processed locally in the browser with a 500 MB file limit. The synthetic dashboard uses a fixed evaluation date of 1 Oct 2025; original-case checks use the current date. Local review notes are not synchronized. It is not legal advice; the dispute packet is only a review aid. Do not use production debtor or invoice data in this prototype.
+OCR supports English PDFs (up to 20 pages per run) and PNG/JPEG/WebP images, with a 25 MB per-file, 50 MB total and 10-file-per-run limit. OCR code and language data are fetched from pinned public CDNs; the uploaded document bytes stay in browser memory. Scanned tables and handwriting can be misread, and column layout may not be preserved. OCR text is not stored after the page session; verify each extracted value against its source. Large CSVs are inspected locally in browser chunks with a 500 MB file limit, but DUEdesk does not yet provide server-side bulk processing or automatically turn aggregate government records into invoice cases. The synthetic dashboard uses a fixed evaluation date of 1 Oct 2025; original-case checks use the current date. Local review notes are not synchronized. It is not legal advice; the dispute packet is only a review aid. Do not use production debtor or invoice data in this prototype.
 
 ## Submission checklist
 
