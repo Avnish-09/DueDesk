@@ -1,8 +1,8 @@
 # DueDesk
 
-**AI receivables office for small Indian suppliers.** DueDesk reviews a synthetic B2B invoice case against its purchase order, delivery and acceptance records, identifies gaps and disputes, recommends a next action, and prepares a reviewable follow-up draft or dispute packet.
+**AI receivables office for small Indian suppliers.** DueDesk reviews invoice, PO, delivery, payment, and acceptance evidence, identifies gaps and disputes, and prepares a follow-up draft or review packet. The bundled demo cases are synthetic; a separate local review flow lets a person attach original files and enter facts for rule checks.
 
-This is a hackathon demo, not a collections, legal, accounting or filing service. All case records are synthetic. No email, filing, payment or other external action is performed.
+This is a hackathon demo, not a collections, legal, accounting or filing service. Bundled cases are synthetic. Original files selected in the local review flow stay in the browser and are not OCR-processed, uploaded, or retained. No email, filing, payment or other external action is performed.
 
 ## Live demo
 
@@ -31,12 +31,15 @@ On PowerShell, copy the template with `Copy-Item .env.example .env`. Set `NVIDIA
 4. Select **DD-24020** to see the ₹20,000 setup-charge exception and assemble the evidence packet for review.
 5. Select **DD-24019** to see why a carrier challan is not treated as buyer acceptance proof.
 6. Open **Evaluation** to review and download the synthetic fixed-set metrics.
+7. Open **Official data** to inspect three attributed government-source CSV snapshots with row and total checks.
+8. Choose a local CSV up to 500 MB to inspect its header, row count, row-width issues, and a small preview. The file is streamed in browser chunks and not sent to the server.
+9. Select **Review original documents** to attach case source files, enter facts read from them, inspect deterministic checks, and record a session-only reviewer decision.
 
-Case statuses use a fixed synthetic evaluation date of 1 Oct 2025 so results are reproducible; it is shown in the interface. The displayed timeline combines dated case events with a clearly identified demo preparation event. It is not a persistent audit log.
+Synthetic case statuses use a fixed evaluation date of 1 Oct 2025 so results are reproducible. Human review decisions on bundled cases are stored in this browser's local storage, not a server audit log. Original-case decisions and file previews last only for the open browser session. Review outcomes do not alter the deterministic case result.
 
 ## Decision and AI boundary
 
-Rules in `public/case-analysis.js` own date comparisons, balances, PO matching, required-document checks, dispute detection, case statuses and recommendations. The read-only review endpoint (`/api/agent-review`) accepts a case ID and loads the bundled fixture on the server; it never trusts client-provided case facts. Nemotron can call two bounded tools: read the selected records and request the deterministic rule check. It cannot write case data, change the authoritative status or balance, decide legal eligibility, submit a packet or perform an external action. The UI shows the agent explanation separately from DueDesk's authoritative rule result. If there is no `NVIDIA_API_KEY` or Nemotron fails, both tool steps run locally and a deterministic summary is returned with an explicit fallback label. The existing optional draft route can use Nemotron for wording only.
+Rules in `public/case-analysis.js` own date comparisons, balances, PO matching, required-document checks, dispute detection, case statuses and recommendations. The read-only review endpoint (`/api/agent-review`) accepts a bundled case ID and loads the fixture on the server; it never trusts client-provided case facts. Nemotron can call two bounded tools: read the selected records and request the deterministic rule check. It cannot write case data, change the authoritative status or balance, decide legal eligibility, submit a packet or perform an external action. The UI shows the agent explanation separately from DueDesk's authoritative rule result. If there is no `NVIDIA_API_KEY` or Nemotron fails, both tool steps run locally and a deterministic summary is returned with an explicit fallback label. The original-document flow uses reviewer-entered facts and local rule checks; the agent does not process uploaded files. The optional draft route can use Nemotron for wording only.
 
 The API key stays server-side in `.env`; never prefix it with a browser-exposed variable or commit it. Set `NVIDIA_BASE_URL` only when using a compatible NVIDIA endpoint.
 
@@ -46,7 +49,7 @@ The API key stays server-side in `.env`; never prefix it with a browser-exposed 
 
 ## Official source test data
 
-`test-data/official/` contains an attributed snapshot of public MSME Samadhaan respondent aggregates and one redacted public case narrative. These can exercise aggregate-data ingestion and missing-evidence safeguards; they are not invoice-level records and must not be used to validate an individual case's payment status or recommendation. See the folder README for sources, units, and limitations.
+`test-data/official/` contains three attributed MSME aggregate CSV snapshots from the Ministry of MSME and parliamentary answers, plus one redacted public case narrative. They exercise data import, field parsing, totals, date ranges, and source handling; they are not invoice-level records and cannot validate a particular case's payment status or recommendation. The Official data view shows each source and its limitations. See the folder README for sources, units, and collection methods.
 
 ## First customer and business hypothesis
 
@@ -61,7 +64,7 @@ The initial customer hypothesis is an owner or accounts-receivable operator at a
 
 ## Limitations
 
-This demo uses structured synthetic records, not OCR, uploaded original documents, a database, or persistent case storage. Refreshing resets UI state. Its fixed demo date will not represent a current aging calculation. It is not legal advice; the dispute packet is only a review aid. Do not use production debtor or invoice data in this prototype.
+This demo does not OCR original files, store cases in a database, or keep uploaded files after the review modal closes. Original facts must be entered by a person. Large CSVs are processed locally in the browser with a 500 MB file limit. The synthetic dashboard uses a fixed evaluation date of 1 Oct 2025; original-case checks use the current date. Local review notes are not synchronized. It is not legal advice; the dispute packet is only a review aid. Do not use production debtor or invoice data in this prototype.
 
 ## Submission checklist
 

@@ -1,0 +1,28 @@
+{
+  "dataset_id": "msme-registrations-and-shutdowns-by-year",
+  "dataset_type": "official_aggregate_snapshot",
+  "title": "Financial year-wise MSME registrations and shutdowns under UAM and Udyam",
+  "publisher": "Rajya Sabha; figures sourced from Ministry of MSME / Udyam Registration Portal",
+  "source_title": "Rajya Sabha Unstarred Question 2016, answered 21 March 2022, Annexure I",
+  "source_url": "https://rsdebate.nic.in/bitstream/123456789/729759/1/PQ_256_21032022_U2016_p328_p330.pdf",
+  "portal_catalog_url": "https://data.gov.in/resource/year-wise-total-msme-registered-and-shut-down-under-udyog-aadhaar-memorandum-uam-2016-17",
+  "retrieved_on": "2026-11-29",
+  "source_as_of_date": "2022-03-16",
+  "source_as_of_note": "The source table report is dated 16 March 2022; 2020-21 UAM and Udyam rows cover different date ranges, noted in reporting_note.",
+  "row_count": 7,
+  "transcription_note": "CSV transcribed from the official parliamentary answer table because the portal-hosted CSV download returned HTTP 403 in the collection environment. Values and attribution are preserved; see source URL.",
+  "fields": {
+    "registry": "Registration system as named in the source table.",
+    "financial_year": "Financial year label as shown by the source.",
+    "registered_units": "MSME registrations reported for the year; counts, not active enterprise counts.",
+    "reported_shutdowns": "Reported shutdown counts in the source table.",
+    "reporting_note": "Date-range qualification for partial-year rows."
+  },
+  "limitations": [
+    "Historical aggregate counts; not invoice-level receivables or evidence about any supplier's case.",
+    "Registrations are not a measure of currently active businesses.",
+    "Do not sum UAM and Udyam partial-year rows as if they cover the same period.",
+    "No individual business records are included."
+  ],
+  "reuse_note": "The source is an official public parliamentary answer. Retain attribution and confirm applicable reuse terms before redistributing beyond this test sample."
+}

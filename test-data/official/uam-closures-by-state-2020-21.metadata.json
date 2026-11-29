@@ -1,0 +1,29 @@
+{
+  "dataset_id": "uam-closures-by-state-2020-21",
+  "dataset_type": "official_aggregate_snapshot",
+  "title": "State and UT MSME shutdown counts under UAM, FY 2020-21",
+  "publisher": "Rajya Sabha; figures sourced from Udyog Aadhaar Memorandum Portal",
+  "source_title": "Rajya Sabha Unstarred Question 1397, answered 14 March 2022, Annexure",
+  "source_url": "https://sansad.in/getFile/annex/256/AU1397.pdf?source=pqars",
+  "portal_catalog_url": "https://www.data.gov.in/catalog/answers-data-rajya-sabha-questions-session-256",
+  "retrieved_on": "2026-11-29",
+  "source_as_of_date": "2020-06-30",
+  "source_as_of_note": "The figures cover UAM shutdowns reported for FY 2020-21 through 30 June 2020.",
+  "row_count": 37,
+  "expected_totals": { "micro_closed": 137, "small_closed": 18, "medium_closed": 0, "total_closed": 155 },
+  "transcription_note": "CSV transcribed from the state/UT table in the official parliamentary answer. The source table's reported total is preserved in metadata, not duplicated as a data row.",
+  "fields": {
+    "state_or_ut": "State or Union Territory label as printed in the source table.",
+    "micro_closed": "Reported micro enterprises shut down, count.",
+    "small_closed": "Reported small enterprises shut down, count.",
+    "medium_closed": "Reported medium enterprises shut down, count.",
+    "total_closed": "Reported total shut down, count."
+  },
+  "limitations": [
+    "Historical aggregate closure figures; not invoice-level receivables or evidence about any supplier's case.",
+    "The source predates later administrative and geographic changes; original labels are retained.",
+    "A reported shutdown is not evidence of a delayed-payment cause.",
+    "No individual enterprise records are included."
+  ],
+  "reuse_note": "The source is an official public parliamentary answer. Retain attribution and confirm applicable reuse terms before redistributing beyond this test sample."
+}

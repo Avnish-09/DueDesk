@@ -1,23 +1,25 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f3f5f1">
-    <meta name="description" content="DueDesk reviews synthetic receivables cases against invoice, purchase order, delivery and acceptance records.">
-    <title>DueDesk | Receivables desk</title>
+    <meta name="description" content="DueDesk reviews receivables evidence and explores attributed public MSME datasets.">
+    <meta name="page-type" content="software">
+    <meta name="site-kind" content="software">
+    <title>DueDesk | Receivables and official data</title>
     <link rel="stylesheet" href="/style.css">
   </head>
   <body>
     <div class="app-shell">
       <aside class="rail" aria-label="Workspace navigation">
-        <a class="brand" href="#" aria-label="DueDesk home">
+        <a class="brand" href="/" aria-label="DueDesk home">
           <span class="brand-mark" aria-hidden="true">d</span>
           <span>due<span class="brand-light">desk</span></span>
         </a>
         <div class="rail-label">WORKSPACE</div>
         <nav aria-label="Workspace">
-          <button class="nav active" type="button" aria-current="page">
+          <button class="nav active" id="receivables-nav" type="button" aria-current="page">
             <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h4"></path></svg></span>
             <span>Receivables</span>
             <span class="nav-count" id="case-count">5</span>
@@ -25,6 +27,10 @@
           <button class="nav" id="eval-nav" type="button">
             <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5h16M6.5 16V10m5 6V5m5 11v-3"></path><path d="m5 7 5-3 5 3 4-2"></path></svg></span>
             <span>Evaluation</span>
+          </button>
+          <button class="nav" id="official-nav" type="button">
+            <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5h16M6.5 16V8m5 8V5m5 11v-5"></path><path d="M4 7.5 11.5 4 19 8v3"></path></svg></span>
+            <span>Official data</span>
           </button>
         </nav>
         <div class="rail-bottom">
@@ -36,14 +42,15 @@
 
       <main class="main">
         <header class="topbar">
-          <div class="breadcrumb">Workspace <span aria-hidden="true">/</span> Receivables</div>
+          <div class="breadcrumb" id="breadcrumb">Workspace <span aria-hidden="true">/</span> Receivables</div>
           <div class="top-right">
-            <span class="synthetic"><i aria-hidden="true"></i> SYNTHETIC DEMO</span>
-            <span class="date-today" id="today"></span>
+            <span class="synthetic" id="data-mode-badge"><i aria-hidden="true"></i> SYNTHETIC DEMO</span>
+          <span class="date-today" id="today"></span>
           </div>
         </header>
 
         <section class="content" aria-labelledby="page-title">
+          <div id="receivables-view">
           <div class="page-heading">
             <div class="heading-copy">
               <div class="eyebrow">MONDAY, ACCOUNTS DESK</div>
@@ -51,6 +58,7 @@
               <p>Every invoice, exception, and next step in one place.</p>
             </div>
             <div class="heading-tools">
+              <button class="outline-button" id="original-review-btn" type="button">Review original documents</button>
               <button class="outline-button" id="how-btn" type="button">How it works <span aria-hidden="true">↗</span></button>
             </div>
           </div>
@@ -85,12 +93,55 @@
             <div><b>Human approval stays in control</b><p>DueDesk prepares drafts and review packets. It never sends messages, submits filings, or moves money.</p></div>
             <button id="safety-info" type="button">Learn more ↗</button>
           </div>
+          </div>
 
-          <footer>DUEDESK <span aria-hidden="true">·</span> AI receivables office for small suppliers <span class="footer-right">Synthetic demo data <span aria-hidden="true">·</span> v0.1</span></footer>
+          <section id="official-view" class="official-view" hidden aria-labelledby="official-title">
+            <div class="page-heading">
+              <div class="heading-copy">
+                <div class="eyebrow">PUBLIC MSME RECORDS</div>
+                <h1 id="official-title">Official data</h1>
+                <p>Browse attributed government aggregates. These records cannot establish an individual invoice’s status.</p>
+              </div>
+            </div>
+
+            <div class="official-toolbar">
+              <div class="dataset-picker">
+                <label for="dataset-select">Dataset</label>
+                <select id="dataset-select" aria-label="Choose official dataset"></select>
+              </div>
+              <a class="outline-button source-link" id="source-link" href="/" target="_blank" rel="noreferrer">Open source ↗</a>
+            </div>
+
+            <div class="source-summary" id="source-summary" aria-live="polite"></div>
+            <div class="stat-row official-stats" id="official-stats" aria-label="Dataset quality summary"></div>
+
+            <div class="official-grid">
+              <div class="official-table-wrap">
+                <div class="official-table-heading"><div><h2 id="dataset-title">Dataset rows</h2><p id="dataset-description"></p></div><span id="dataset-row-count"></span></div>
+                <div class="table-scroll"><table aria-label="Official data records"><thead id="official-head"></thead><tbody id="official-body"></tbody></table></div>
+                <div class="table-foot"><span id="dataset-footnote"></span><span id="dataset-license"></span></div>
+              </div>
+              <aside class="quality-panel" aria-labelledby="quality-title">
+                <h2 id="quality-title">Source and quality</h2>
+                <div id="quality-details"></div>
+              </aside>
+            </div>
+
+            <section class="bulk-panel" aria-labelledby="bulk-title">
+              <div><h2 id="bulk-title">Process a CSV file</h2><p>Large files are read in chunks in this browser. File contents are not sent to DUEdesk.</p></div>
+              <label class="file-picker" for="bulk-csv">Choose CSV file</label>
+              <input id="bulk-csv" type="file" accept=".csv,text/csv" hidden>
+              <div id="bulk-result" class="bulk-result" aria-live="polite">Choose a CSV to inspect its columns, row count, and parsing issues.</div>
+            </section>
+            <p class="data-boundary">Public aggregates show sector-level context only. Use original invoice, PO, delivery, payment, and buyer-response evidence for an individual case review.</p>
+          </section>
+
+          <footer>DUEDESK <span aria-hidden="true">·</span> AI receivables office for small suppliers <span class="footer-right" id="footer-mode">Synthetic demo data <span aria-hidden="true">·</span> v0.2</span></footer>
         </section>
       </main>
     </div>
     <div id="modal-root"></div>
     <script type="module" src="/app.js"></script>
+    <script type="module" src="/official-data.js"></script>
   </body>
 </html>

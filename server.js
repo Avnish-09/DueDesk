@@ -3,12 +3,22 @@ import { readFile } from 'node:fs/promises';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { reviewCase } from './lib/agent-review.js';
+import { getOfficialDataset, listOfficialDatasets } from './lib/official-data.js';
 
 const root = fileURLToPath(new URL('.', import.meta.url));
 try { const env = await readFile(join(root, '.env'), 'utf8'); for (const line of env.split(/\r?\n/)) { const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*?)\s*$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, ''); } } catch {}
-const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml' };
+const mime = { '.html':'text/html; charset=utf-8', '.css':'text/css; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.json':'application/json; charset=utf-8', '.csv':'text/csv; charset=utf-8', '.svg':'image/svg+xml' };
 const server = http.createServer(async (req, res) => {
   res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Referrer-Policy', 'no-referrer');
+  if ((req.url || '').split('?')[0] === '/api/official-data') {
+    if (req.method !== 'GET') return send(405, { error: 'Method not allowed' });
+    try {
+      const id = new URL(req.url, 'http://localhost').searchParams.get('dataset');
+      if (!id) return send(200, { datasets: await listOfficialDatasets() });
+      const result = await getOfficialDataset(id);
+      return result ? send(200, result) : send(404, { error: 'Dataset not found' });
+    } catch { return send(500, { error: 'Official dataset unavailable' }); }
+  }
   if ((req.url || '').split('?')[0] === '/api/agent-review') {
     if (req.method !== 'POST') return send(405, { error: 'Method not allowed' });
     try {
