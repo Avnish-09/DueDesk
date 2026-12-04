@@ -6,7 +6,7 @@ This is a hackathon demo, not a collections, legal, accounting or filing service
 
 ## Live demo
 
-[duedesk-tau.vercel.app](https://duedesk-tau.vercel.app/) — Vercel SSO protected.
+[https://duedesk-tau.vercel.app/](https://duedesk-tau.vercel.app/) — production deployment. Vercel project-level SSO protection and password protection are currently disabled (checked 4 Dec 2026). If the link still asks you to sign in, please report the access issue.
 
 ## Run locally
 
@@ -72,6 +72,6 @@ OCR supports English PDFs (up to 20 pages per run) and PNG/JPEG/WebP images, wit
 - [x] Publish this folder as a public GitHub repository.
 - [ ] Record and link a short demo video showing the end-to-end flow.
 - [ ] Keep `.env` and all API keys out of GitHub and the recording.
-- [ ] Add an optional live link or pitch deck only if ready.
+- [ ] Add the live demo link and any required supporting submission materials to the Homingo submission form.
 
-Homingo FAQ checked 29 Nov 2026: public GitHub repository, README and short demo video are required; deployment and pitch deck are optional. Published submission window: **4–6 Dec 2026, 11:59 pm IST**. [Official FAQ](https://hackathon.homingo.co.in/faq).
+Homingo FAQ checked 29 Nov 2026: public GitHub repository, README and short demo video are required; deployment and pitch deck are described as optional in the FAQ. Published submission window: **4–6 Dec 2026, 11:59 pm IST**. [Official FAQ](https://hackathon.homingo.co.in/faq).
