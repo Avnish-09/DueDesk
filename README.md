@@ -15,19 +15,19 @@ Requires Node.js 20 or newer. No packages need to be installed.
 ```sh
 cd DueDesk
 cp .env.example .env
-# optionally add an NVIDIA API key to .env or .env.local for Nemotron drafting
+# optionally add an NVIDIA API key to .env or .env.local for Nemotron drafting and review explanations
 npm run dev
 ```
 
 Open [http://localhost:4173](http://localhost:4173). The server binds to `127.0.0.1`. Without a key or if the NVIDIA endpoint is unavailable, the app uses its deterministic drafting template. Keep `.env` private; it is ignored by Git. Never put credentials in screenshots, videos or repository files.
 
-On PowerShell, copy the template with `Copy-Item .env.example .env.local`. Set `NVIDIA_API_KEY` in that local file to enable Nemotron draft wording. The default model is `nvidia/nemotron-3.5-bolt-e4b`; override it with `NVIDIA_MODEL` if needed. Case review and all case outcomes stay deterministic whether or not the key is configured.
+On PowerShell, copy the template with `Copy-Item .env.example .env.local`. Set `NVIDIA_API_KEY` in that local file to enable Nemotron wording for drafts and AI-assisted case explanations. The default model is `nvidia/nemotron-3.5-bolt-e4b`; override it with `NVIDIA_MODEL` if needed. Case facts, statuses and recommendations stay deterministic whether or not the key is configured.
 
 ## The demo flow
 
 1. Open the overdue invoice case **DD-24018** and inspect the invoice, PO, GRN/acceptance and buyer email cross-checks.
-2. Run **Case review** to inspect the records and deterministic rule check. This step never calls an AI model.
-3. Review the due-date and balance recommendation, then prepare a follow-up draft. Nemotron only rewrites the draft wording; if unavailable, the rules-based draft remains available and shows why. A person approves copying; nothing sends automatically.
+2. Run **AI-assisted case review** to see Nemotron explain the supplied invoice evidence and deterministic rule results. The authoritative status, amount and next step remain in a separate rule-check panel.
+3. Review the due-date and balance recommendation, then prepare a follow-up draft. Nemotron rewrites the wording; if unavailable, the rules-based draft remains available and shows why. A person approves copying; nothing sends automatically.
 4. Select **DD-24020** to see the ₹20,000 setup-charge exception and assemble the evidence packet for review.
 5. Select **DD-24019** to see why a carrier challan is not treated as buyer acceptance proof.
 6. Open **Evaluation** to review and download the synthetic fixed-set metrics.
@@ -40,7 +40,7 @@ Synthetic case statuses use a fixed evaluation date of 1 Oct 2025 so results are
 
 ## Decision and AI boundary
 
-Rules in `public/case-analysis.js` own date comparisons, balances, PO matching, required-document checks, dispute detection, case statuses and recommendations. The read-only review endpoint (`/api/agent-review`) accepts a bundled case ID and loads the fixture on the server; it never trusts client-provided case facts. Case review is deterministic and does not call an AI model. Nemotron is used only to rewrite a deterministic follow-up or packet draft. It cannot write case data, change the authoritative status or balance, decide legal eligibility, submit a packet or perform an external action. If there is no `NVIDIA_API_KEY` or the NVIDIA endpoint fails, the deterministic draft is returned with a safe diagnostic reason; concrete invoice facts are checked before any model draft is shown. Original-document OCR runs locally in the browser; extracted text is shown for review and a small set of field candidates can be applied to empty form fields. A human must verify them; the model does not process uploaded files.
+Rules in `public/case-analysis.js` own date comparisons, balances, PO matching, required-document checks, dispute detection, case statuses and recommendations. The read-only review endpoint (`/api/agent-review`) accepts a bundled case ID and loads the fixture on the server; it never trusts client-provided case facts. Nemotron can explain those server-loaded records and the deterministic rule check, but cannot calculate or change status, balances, evidence requirements or recommendations. The UI labels this as an AI explanation and shows the authoritative rule result separately. Nemotron also rewrites deterministic follow-up and packet drafts; concrete invoice facts are checked before model wording is shown. If there is no `NVIDIA_API_KEY` or NVIDIA fails, a deterministic summary or draft is shown with a safe fallback reason. No model decides legal eligibility, submits a packet, or performs an external action. Original-document OCR runs locally in the browser; extracted text is shown for review and a small set of field candidates can be applied to empty form fields. A human must verify them; the model does not process uploaded files.
 
 The API key stays server-side in `.env`; never prefix it with a browser-exposed variable or commit it. Set `NVIDIA_BASE_URL` only when using a compatible NVIDIA endpoint.
 
@@ -59,7 +59,7 @@ The initial customer hypothesis is an owner or accounts-receivable operator at a
 ## Tools and models used
 
 - OpenAI Codex for project implementation.
-- NVIDIA Nemotron (`nvidia/nemotron-3.5-bolt-e4b`) optionally rewrites follow-up and dispute-packet drafts through the OpenAI-compatible chat completions endpoint. Deterministic rules own case status and recommendations.
+- NVIDIA Nemotron (`NVIDIA_MODEL`, default `nvidia/nemotron-3.5-bolt-e4b`) optionally explains server-loaded synthetic records and deterministic rule results, and rewrites follow-up and dispute-packet drafts through NVIDIA's OpenAI-compatible chat completions endpoint. Deterministic rules own case status and recommendations.
 - Plain HTML, CSS and browser JavaScript; Node.js built-in HTTP server. No third-party runtime dependencies.
 - Google Fonts (DM Sans, Manrope, DM Mono) are loaded remotely by the UI; system sans-serif fallbacks are provided.
 

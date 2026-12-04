@@ -4,7 +4,7 @@ Target length: 2–3 minutes. Use only the synthetic cases bundled with the app.
 
 1. Show the Receivables overview and the synthetic-data indicator.
 2. Open DD-24018. Point out the invoice/PO amount match, buyer acceptance evidence, due date, and rule-based next step.
-3. Run Case review. Show that the status, balance and recommendation come from deterministic rules.
+3. Run AI-assisted case review. Show Nemotron’s evidence explanation, then point to the separate deterministic rule check as the source of status, balance and recommendation.
 4. Prepare the payment follow-up. Show the Nemotron draft label (or the fallback reason if unavailable). Explain that a person approves copying and no message is sent.
 5. Open DD-24020. Show the accepted ₹3,00,000 amount versus the ₹3,20,000 invoice and the buyer's stated ₹20,000 dispute. Assemble the review packet; note that nothing is filed.
 6. Open DD-24019 to show the missing buyer acceptance proof and the decision not to mark it ready for collection.
